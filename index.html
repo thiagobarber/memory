@@ -1,203 +1,200 @@
 <!doctype html>
-<html lang="en-US" class="h-full">
+<html lang="pt-BR" class="h-full">
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Focus &amp; Memory Quiz
-  </title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="/_sdk/element_sdk.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
-  html, body { height: 100%; margin: 0; }
-  * { font-family: 'DM Sans', sans-serif; }
-  .font-display { font-family: 'Playfair Display', serif; }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.3); opacity: 0; } }
-  .anim-fade-up { animation: fadeUp 0.5s ease-out both; }
-  .anim-delay-1 { animation-delay: 0.1s; }
-  .anim-delay-2 { animation-delay: 0.2s; }
-  .anim-delay-3 { animation-delay: 0.3s; }
-  .anim-delay-4 { animation-delay: 0.4s; }
-  .option-btn { transition: all 0.2s ease; }
-  .option-btn:hover { transform: translateY(-2px); }
-  .option-btn.selected { background: #0F4C81; color: white; border-color: #0F4C81; transform: scale(1.02); }
-  .progress-fill { transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-  .cta-pulse::before {
-    content: ''; position: absolute; inset: -4px; border-radius: inherit;
-    background: #10B981; animation: pulse-ring 1.8s ease-out infinite; z-index: -1;
-  }
-</style>
+    * { font-family: 'Sora', sans-serif; }
+    .font-display { font-family: 'Outfit', sans-serif; font-weight: 800; letter-spacing: -0.5px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulse-soft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(234,88,12,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(234,88,12,0); }
+    }
+    .animate-backdrop { animation: fadeIn 0.4s ease-out both; }
+    .animate-dialog { animation: slideUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
+    .btn-pulse { animation: pulse-soft 2.5s ease-in-out infinite; }
+
+    .highlight-word { color: #ea580c; font-weight: 700; }
+
+    .benefit-item {
+      opacity: 0;
+      transform: translateX(-12px);
+      animation: benefitIn 0.4s ease-out forwards;
+    }
+    @keyframes benefitIn {
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .benefit-item:nth-child(1) { animation-delay: 0.4s; }
+    .benefit-item:nth-child(2) { animation-delay: 0.55s; }
+    .benefit-item:nth-child(3) { animation-delay: 0.7s; }
+    .benefit-item:nth-child(4) { animation-delay: 0.85s; }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#ea580c',
+            'brand-dark': '#c2410c',
+            'brand-light': '#fff7ed',
+            surface: '#ffffff',
+            txt: '#1a1a1a',
+          }
+        }
+      }
+    }
+  </script>
   <style>body { box-sizing: border-box; }</style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
- <body class="h-full">
-  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #f0f7ff 0%, #e8f4f8 50%, #f0fdf4 100%);"><!-- Progress Bar -->
-   <div id="progress-wrap" class="sticky top-0 z-50 bg-white/80 backdrop-blur-sm border-b border-blue-100" style="display:none;">
-    <div class="max-w-xl mx-auto px-4 py-2 flex items-center gap-3"><span id="progress-label" class="text-xs font-semibold" style="color:#0F4C81;">Pergunta 1 de 3</span>
-     <div class="flex-1 h-2 bg-blue-100 rounded-full overflow-hidden">
-      <div id="progress-bar" class="progress-fill h-full rounded-full" style="width:33%;background:#0F4C81;"></div>
-     </div>
-    </div>
-   </div><!-- INTRO SCREEN -->
-   <div id="screen-intro" class="max-w-2xl mx-auto px-5 py-12 flex flex-col items-center text-center">
-    <div class="anim-fade-up mb-6">
-     <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5" style="background:linear-gradient(135deg,#0F4C81,#1a6fb5);"><i data-lucide="brain" style="width:40px;height:40px;color:white;"></i>
-     </div>
-    </div>
-    <h1 id="el-main-title" class="font-display text-3xl md:text-4xl font-bold leading-tight anim-fade-up anim-delay-1" style="color:#0F4C81;">Answer 3 quick questions and discover why your focus and memory might be struggling</h1>
-    <p id="el-subtitle" class="mt-4 text-lg anim-fade-up anim-delay-2" style="color:#4b6a8a;">Takes less than 30 seconds and could reveal something important about your mind</p><button id="btn-start" class="mt-8 px-8 py-4 rounded-xl font-semibold text-lg text-white shadow-lg hover:shadow-xl transition-all anim-fade-up anim-delay-3" style="background:linear-gradient(135deg,#10B981,#059669);"> <span class="flex items-center gap-2">Start Quiz <i data-lucide="arrow-right" style="width:20px;height:20px;"></i></span> </button>
-    <div class="flex items-center gap-4 mt-6 text-sm anim-fade-up anim-delay-4" style="color:#6b8aaa;"><span class="flex items-center gap-1"><i data-lucide="clock" style="width:14px;height:14px;"></i> 30 seconds</span> <span class="flex items-center gap-1"><i data-lucide="shield-check" style="width:14px;height:14px;"></i> 100% anonymous</span>
-    </div>
-   </div><!-- QUESTION SCREEN -->
-   <div id="screen-question" class="max-w-xl mx-auto px-5 py-10" style="display:none;">
-    <div id="question-container"></div>
-   </div><!-- RESULT SCREEN -->
-   <div id="screen-result" class="max-w-2xl mx-auto px-5 py-10" style="display:none;">
-    <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 anim-fade-up"><!-- Score visual -->
-     <div class="text-center mb-8">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style="background:#FEF3C7;color:#92400E;"><i data-lucide="alert-triangle" style="width:16px;height:16px;"></i> Your Results
+ <body class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #0f172a 50%, #1a1f3a 75%, #0f172a 100%);">
+  <style>
+    #backdrop::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(234, 88, 12, 0.1) 0%, transparent 50%), 
+                  radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 40% 20%, rgba(8, 145, 178, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style><!-- Backdrop -->
+  <div id="backdrop" class="fixed inset-0 z-40 animate-backdrop flex items-center justify-center p-3 sm:p-4" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 25%, rgba(15, 23, 42, 0.95) 50%, rgba(26, 31, 58, 0.95) 75%, rgba(15, 23, 42, 0.95) 100%); backdrop-filter: blur(8px);"><!-- Dialog Card -->
+   <div id="dialog" class="animate-dialog bg-white rounded-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-lg relative overflow-hidden flex flex-col"><!-- Orange accent top bar -->
+    <div class="h-1 bg-gradient-to-r from-orange-400 via-brand to-orange-700 w-full flex-shrink-0"></div><!-- Close button --> <button id="closeBtn" onclick="goToPage()" class="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:text-txt hover:bg-gray-100 transition-all z-10" aria-label="Fechar"> <i data-lucide="x" style="width:18px;height:18px;"></i> </button>
+    <div class="px-4 pt-5 pb-3 sm:px-6 sm:pt-6 sm:pb-4 flex-1 overflow-hidden flex flex-col"><!-- Icon -->
+     <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-brand-light flex items-center justify-center mb-3 sm:mb-4 border border-orange-200 flex-shrink-0"><span class="text-xl sm:text-2xl">🧠</span>
+     </div><!-- Main question -->
+     <h2 id="mainQuestion" class="font-display text-lg sm:text-xl leading-snug text-txt mb-2 sm:mb-3">Feeling like your <span class="highlight-word">memory</span> and <span class="highlight-word">focus</span> aren't what they used to be?</h2>
+     <p class="text-gray-500 text-xs sm:text-sm leading-snug mb-3 sm:mb-4">Thousands of people are recovering mental clarity with a natural method, with no side effects.</p><!-- Benefits -->
+     <div class="space-y-1.5 sm:space-y-2 mb-4 sm:mb-5 flex-1 overflow-y-auto">
+      <div class="benefit-item flex items-start gap-2 sm:gap-2.5"><span class="mt-0.5 w-4 h-4 rounded-full bg-brand-light flex items-center justify-center flex-shrink-0"> <i data-lucide="check" style="width:11px;height:11px;color:#ea580c;"></i> </span> <span class="text-xs text-txt">Enhances <strong>memory</strong> and learning</span>
       </div>
-      <div class="w-28 h-28 rounded-full mx-auto flex items-center justify-center mb-4 border-4" style="border-color:#EF4444;background:#FEF2F2;">
-       <div><span id="score-pct" class="text-3xl font-bold" style="color:#EF4444;">0%</span>
-        <p class="text-xs mt-0.5" style="color:#EF4444;">cognitive load</p>
-       </div>
+      <div class="benefit-item flex items-start gap-2 sm:gap-2.5"><span class="mt-0.5 w-4 h-4 rounded-full bg-brand-light flex items-center justify-center flex-shrink-0"> <i data-lucide="check" style="width:11px;height:11px;color:#ea580c;"></i> </span> <span class="text-xs text-txt">Boosts <strong>focus</strong> and concentration</span>
+      </div>
+      <div class="benefit-item flex items-start gap-2 sm:gap-2.5"><span class="mt-0.5 w-4 h-4 rounded-full bg-brand-light flex items-center justify-center flex-shrink-0"> <i data-lucide="check" style="width:11px;height:11px;color:#ea580c;"></i> </span> <span class="text-xs text-txt">Fights <strong>brain fog</strong></span>
+      </div>
+      <div class="benefit-item flex items-start gap-2 sm:gap-2.5"><span class="mt-0.5 w-4 h-4 rounded-full bg-brand-light flex items-center justify-center flex-shrink-0"> <i data-lucide="check" style="width:11px;height:11px;color:#ea580c;"></i> </span> <span class="text-xs text-txt"><strong>100% natural</strong> formula</span>
       </div>
      </div>
-     <h2 class="text-xl md:text-2xl font-bold text-center mb-4" style="color:#0F4C81;">Your results suggest your mind might be experiencing cognitive overload and struggling to maintain focus and memory at peak levels.</h2>
-     <div class="space-y-4 my-6 text-base leading-relaxed" style="color:#4b6a8a;">
-      <p>Here's what's important to know: this is <strong>far more common than you think</strong> — and it's not about intelligence. It's about everyday factors that affect your brain's performance.</p>
-      <div class="flex gap-3 p-4 rounded-xl" style="background:#f0fdf4;border:1px solid #bbf7d0;"><i data-lucide="sparkles" style="width:22px;height:22px;color:#10B981;flex-shrink:0;margin-top:2px;"></i>
-       <p style="color:#065f46;"><strong>There's a proven, natural way</strong> to support your focus, memory, and mental clarity — without side effects and with real results.</p>
-      </div>
-     </div>
-     <div class="text-center mt-8"><a id="cta-link" href="https://theneurovera.com/ds/go/indexts.php#aff=thiagobarber" target="_blank" rel="noopener noreferrer" class="cta-pulse relative inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-lg text-white shadow-lg hover:shadow-xl transition-all" style="background:linear-gradient(135deg,#10B981,#059669);"> <span id="el-cta-text">Discover How to Boost My Focus Now</span> <i data-lucide="external-link" style="width:18px;height:18px;"></i> </a>
-     </div>
+    </div><!-- CTA Section -->
+    <div class="px-4 py-4 sm:px-6 sm:py-5 border-t border-gray-100 flex-shrink-0" style="background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);"><button id="btnYes" onclick="goToPage()" class="btn-pulse w-full py-2.5 sm:py-3 bg-brand hover:bg-brand-dark text-white font-semibold rounded-lg sm:rounded-xl transition-all text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2 flex-shrink-0"> <i data-lucide="zap" style="width:16px;height:16px;"></i> <span id="btnYesText">Yes! I want to improve my memory</span> </button> <button id="btnNo" onclick="goToPage()" class="mt-2 w-full py-2 sm:py-2.5 bg-transparent hover:bg-gray-100 text-gray-400 hover:text-gray-600 text-xs font-medium rounded-lg sm:rounded-xl transition-all flex items-center justify-center gap-1 flex-shrink-0"> <span id="btnNoText">Maybe later, I want to learn more first</span> </button>
+     <p class="text-center text-[10px] text-gray-400 mt-3 sm:mt-4 leading-tight">This is a supplement. It does not replace a balanced diet.</p>
     </div>
-    <p id="el-footer" class="text-center text-xs mt-6" style="color:#94a3b8;">Results may vary. Natural cognitive support product.</p>
    </div>
   </div>
   <script>
-const questions = [
-  { q: "How often do you forget simple things during the day?", opts: ["Almost never","Sometimes","Frequently","Every day"] },
-  { q: "Do you struggle to maintain focus on important tasks?", opts: ["No","A little","Yes, quite a bit","Very much, it holds me back"] },
-  { q: "How would you describe your mental clarity lately?", opts: ["Excellent","Normal","Low","Very foggy / exhausted"] }
-];
+    const SALES_URL = 'https://getneuroxen.com/#aff=thiagobarber';
 
-let current = 0;
-const answers = [];
+    function goToPage() {
+      window.open(SALES_URL, '_blank', 'noopener,noreferrer');
+    }
 
-const defaultConfig = {
-  main_title: "Answer 3 quick questions and discover why your focus and memory might be struggling",
-  subtitle: "Takes less than 30 seconds and could reveal something important about your mind",
-  cta_button_text: "Discover How to Boost My Focus Now",
-  footer_text: "Results may vary. Natural cognitive support product.",
-  background_color: "#f0f7ff",
-  primary_color: "#0F4C81",
-  surface_color: "#ffffff",
-  text_color: "#4b6a8a",
-  accent_color: "#10B981",
-  font_family: "DM Sans",
-  font_size: 16
-};
-
-function showQuestion(idx) {
-  const c = document.getElementById('question-container');
-  const d = questions[idx];
-  c.innerHTML = `
-    <p class="text-sm font-semibold mb-2" style="color:${window.elementSdk?.config?.primary_color||defaultConfig.primary_color};">Question ${idx+1} of 3</p>
-    <h2 class="text-2xl font-bold mb-6 anim-fade-up" style="color:${window.elementSdk?.config?.primary_color||defaultConfig.primary_color};">${d.q}</h2>
-    <div class="space-y-3">
-      ${d.opts.map((o,i)=>`
-        <button data-idx="${i}" class="option-btn w-full text-left px-5 py-4 rounded-xl border-2 font-medium anim-fade-up anim-delay-${i+1}"
-          style="background:${window.elementSdk?.config?.surface_color||'#fff'};border-color:#e2e8f0;color:${window.elementSdk?.config?.text_color||defaultConfig.text_color};">
-          ${o}
-        </button>
-      `).join('')}
-    </div>`;
-  c.querySelectorAll('.option-btn').forEach(b => {
-    b.addEventListener('click', () => selectAnswer(parseInt(b.dataset.idx)));
-  });
-  document.getElementById('progress-label').textContent = `Question ${idx+1} of 3`;
-  document.getElementById('progress-bar').style.width = `${((idx+1)/3)*100}%`;
-  lucide.createIcons();
-}
-
-function selectAnswer(idx) {
-  answers[current] = idx;
-  document.querySelectorAll('.option-btn').forEach((b,i) => {
-    if(i===idx) b.classList.add('selected');
-    else b.classList.remove('selected');
-  });
-  setTimeout(() => {
-    current++;
-    if(current < 3) { showQuestion(current); }
-    else { showResult(); }
-  }, 400);
-}
-
-function showResult() {
-  document.getElementById('screen-question').style.display = 'none';
-  document.getElementById('progress-wrap').style.display = 'none';
-  document.getElementById('screen-result').style.display = 'block';
-  const total = answers.reduce((a,b)=>a+b,0);
-  const pct = Math.round((total / 9) * 100);
-  const el = document.getElementById('score-pct');
-  let c = 0;
-  const interval = setInterval(() => { c+=2; if(c>=pct){c=pct;clearInterval(interval);} el.textContent=c+'%'; }, 20);
-  lucide.createIcons();
-}
-
-document.getElementById('btn-start').addEventListener('click', () => {
-  document.getElementById('screen-intro').style.display = 'none';
-  document.getElementById('screen-question').style.display = 'block';
-  document.getElementById('progress-wrap').style.display = 'block';
-  showQuestion(0);
-});
-
-// Element SDK
-window.elementSdk.init({
-  defaultConfig,
-  onConfigChange: async (config) => {
-    const cfg = (k) => config[k] || defaultConfig[k];
-    document.getElementById('el-main-title').textContent = cfg('main_title');
-    document.getElementById('el-subtitle').textContent = cfg('subtitle');
-    document.getElementById('el-cta-text').textContent = cfg('cta_button_text');
-    document.getElementById('el-footer').textContent = cfg('footer_text');
-
-    // Colors
-    document.getElementById('app').style.background = `linear-gradient(135deg, ${cfg('background_color')} 0%, #e8f4f8 50%, #f0fdf4 100%)`;
-    document.getElementById('el-main-title').style.color = cfg('primary_color');
-    document.getElementById('el-subtitle').style.color = cfg('text_color');
-    document.getElementById('el-footer').style.color = cfg('text_color');
-
-    // Font
-    const ff = `${cfg('font_family')}, DM Sans, sans-serif`;
-    document.getElementById('app').style.fontFamily = ff;
-    const bs = cfg('font_size');
-    document.getElementById('el-main-title').style.fontSize = `${bs * 2}px`;
-    document.getElementById('el-subtitle').style.fontSize = `${bs * 1.1}px`;
-  },
-  mapToCapabilities: (config) => {
-    const cfg = (k) => config[k] || defaultConfig[k];
-    const mut = (key) => ({ get: () => cfg(key), set: (v) => { config[key] = v; window.elementSdk.setConfig({[key]:v}); } });
-    return {
-      recolorables: [mut('background_color'), mut('surface_color'), mut('text_color'), mut('primary_color'), mut('accent_color')],
-      borderables: [],
-      fontEditable: mut('font_family'),
-      fontSizeable: { get: () => cfg('font_size'), set: (v) => { config.font_size = v; window.elementSdk.setConfig({font_size:v}); } }
+    const defaultConfig = {
+      main_question: 'Feeling like your memory and focus aren\'t what they used to be?',
+      button_yes: 'Yes! I want to improve my memory',
+      button_no: 'Maybe later, I want to learn more first',
+      background_color: '#ffffff',
+      surface_color: '#f9fafb',
+      text_color: '#1a1a1a',
+      primary_action_color: '#ea580c',
+      secondary_action_color: '#9ca3af',
+      font_family: 'DM Sans',
+      font_size: 14
     };
-  },
-  mapToEditPanelValues: (config) => new Map([
-    ["main_title", config.main_title || defaultConfig.main_title],
-    ["subtitle", config.subtitle || defaultConfig.subtitle],
-    ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
-    ["footer_text", config.footer_text || defaultConfig.footer_text]
-  ])
-});
 
-lucide.createIcons();
-</script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9efca4b8f761d8a2',t:'MTc3Njc3NzE3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+    function applyConfig(config) {
+      const q = document.getElementById('mainQuestion');
+      const rawQ = config.main_question || defaultConfig.main_question;
+      // Highlight "memory" and "focus" keywords
+      let formatted = rawQ
+        .replace(/(memory|focus)/gi, '<span class="highlight-word">$1</span>');
+      q.innerHTML = formatted;
+
+      document.getElementById('btnYesText').textContent = config.button_yes || defaultConfig.button_yes;
+      document.getElementById('btnNoText').textContent = config.button_no || defaultConfig.button_no;
+
+      // Colors
+      const bg = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const txt = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+      document.body.style.backgroundColor = bg;
+      document.getElementById('dialog').style.backgroundColor = bg;
+      document.querySelector('.bg-gray-50').style.backgroundColor = surface;
+      q.style.color = txt;
+      document.querySelectorAll('.text-txt, .text-sm.text-txt').forEach(el => el.style.color = txt);
+
+      const btnYes = document.getElementById('btnYes');
+      btnYes.style.backgroundColor = primary;
+      document.querySelectorAll('.highlight-word').forEach(el => el.style.color = primary);
+      document.querySelectorAll('.bg-brand-light').forEach(el => el.style.backgroundColor = primary + '15');
+
+      const btnNo = document.getElementById('btnNo');
+      btnNo.style.color = secondary;
+
+      // Font
+      const font = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontFamily = `${font}, DM Sans, sans-serif`;
+      q.style.fontSize = `${baseSize * 1.85}px`;
+      document.querySelectorAll('.text-sm').forEach(el => el.style.fontSize = `${baseSize}px`);
+      document.getElementById('btnYesText').style.fontSize = `${baseSize * 1.07}px`;
+      document.getElementById('btnNoText').style.fontSize = `${baseSize * 0.93}px`;
+    }
+
+    function makeColorMutable(key) {
+      return {
+        get: () => window.elementSdk.config[key] || defaultConfig[key],
+        set: (v) => { window.elementSdk.config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+      };
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          makeColorMutable('background_color'),
+          makeColorMutable('surface_color'),
+          makeColorMutable('text_color'),
+          makeColorMutable('primary_action_color'),
+          makeColorMutable('secondary_action_color'),
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['main_question', config.main_question || defaultConfig.main_question],
+        ['button_yes', config.button_yes || defaultConfig.button_yes],
+        ['button_no', config.button_no || defaultConfig.button_no],
+      ])
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f0481aa26a76272',t:'MTc3Njg1OTYyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
